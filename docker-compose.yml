@@ -1,0 +1,32 @@
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: postegres_doc
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports: 
+      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  node:
+    build: .
+    container_name: node_doc
+    image: docker-prisma-node:v1.0.1
+    restart: always
+    depends_on:
+      - postgres
+    environment:
+      DB_URL: "${DB_URL}"
+    ports:
+      - "${PORT}:${PORT}"
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:

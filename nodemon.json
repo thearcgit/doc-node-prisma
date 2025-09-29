@@ -1,0 +1,11 @@
+{
+  "watch": ["src"],
+  "ignore": [
+    "node_modules",
+    "logs",
+    "Dockerfile",
+    "docker-compose.yml",
+    "*.log"
+  ],
+  "ext": "js,json"
+}
